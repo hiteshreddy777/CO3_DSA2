@@ -1,0 +1,83 @@
+import java.util.*;
+
+public class MediaVaultCO3 {
+
+    private Map<String,List<String>> graph =
+            new HashMap<>();
+
+    void addEdge(String u, String v) {
+
+        graph.computeIfAbsent(u,
+                k -> new ArrayList<>()).add(v);
+
+        graph.computeIfAbsent(v,
+                k -> new ArrayList<>());
+    }
+
+    void bfs(String start) {
+
+        Set<String> visited =
+                new HashSet<>();
+
+        Queue<String> queue =
+                new LinkedList<>();
+
+        queue.add(start);
+        visited.add(start);
+
+        System.out.println(
+                "BFS Recommendations:");
+
+        while(!queue.isEmpty()) {
+
+            String node = queue.poll();
+
+            System.out.print(node + " ");
+
+            for(String neighbor :
+                    graph.get(node)) {
+
+                if(!visited.contains(neighbor)) {
+
+                    visited.add(neighbor);
+                    queue.add(neighbor);
+                }
+            }
+        }
+    }
+
+    void dfs(String node,
+             Set<String> visited) {
+
+        visited.add(node);
+
+        System.out.print(node + " ");
+
+        for(String neighbor :
+                graph.get(node)) {
+
+            if(!visited.contains(neighbor))
+                dfs(neighbor, visited);
+        }
+    }
+
+    public static void main(String[] args) {
+
+        MediaVaultCO3 g = new MediaVaultCO3();
+
+        g.addEdge("MovieA","MovieB");
+        g.addEdge("MovieA","MovieC");
+        g.addEdge("MovieB","MovieD");
+        g.addEdge("MovieC","MovieE");
+
+        g.bfs("MovieA");
+
+        System.out.println(
+                "\n\nDFS Cluster Detection:");
+
+        Set<String> visited =
+                new HashSet<>();
+
+        g.dfs("MovieA", visited);
+    }
+}
